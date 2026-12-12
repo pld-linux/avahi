@@ -103,9 +103,9 @@ BuildRequires:	rpmbuild(macros) >= 1.626
 BuildRequires:	xmltoman
 Requires(post,preun):	/sbin/chkconfig
 Requires(post,preun,postun):	systemd-units >= 38
-Requires:	%{name}-libs = %{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 Requires:	dbus >= 0.92
-Requires:	libdaemon >= 0.14
+Requires:	libdaemon%{?_isa} >= 0.14
 Requires:	rc-scripts >= 0.4.3
 Requires:	systemd-units >= 38
 Suggests:	nss_mdns >= 0.10-2
@@ -169,9 +169,9 @@ Biblioteki Avahi: klienta, wspólna i główna.
 Summary:	Header files for Avahi library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki Avahi
 Group:		Development/Libraries
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	dbus-devel >= 0.92
-Requires:	expat-devel
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	dbus-devel%{?_isa} >= 0.92
+Requires:	expat-devel%{?_isa}
 
 %description devel
 This is the package containing the header files for Avahi library.
@@ -183,7 +183,7 @@ Ten pakiet zawiera pliki nagłówkowe biblioteki Avahi.
 Summary:	Static Avahi library
 Summary(pl.UTF-8):	Statyczna biblioteka Avahi
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static Avahi library.
@@ -195,8 +195,8 @@ Statyczna biblioteka Avahi.
 Summary:	Avahi UI library
 Summary(pl.UTF-8):	Biblioteka Avahi UI
 Group:		X11/Libraries
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	gtk+2 >= 2:2.14.0
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	gtk+2%{?_isa} >= 2:2.14.0
 
 %description ui
 Common GTK+ UI support library for Avahi.
@@ -208,10 +208,10 @@ Biblioteka wspólnego interfejsu użytkownika GTK+ dla Avahi.
 Summary:	Header files for Avahi UI library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki Avahi UI
 Group:		X11/Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
-Requires:	%{name}-ui = %{version}-%{release}
-Requires:	%{name}-ui-devel-common = %{version}-%{release}
-Requires:	gtk+2-devel >= 2:2.14.0
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
+Requires:	%{name}-ui%{?_isa} = %{version}-%{release}
+Requires:	%{name}-ui-devel-common%{?_isa} = %{version}-%{release}
+Requires:	gtk+2-devel%{?_isa} >= 2:2.14.0
 
 %description ui-devel
 Header files for Avahi UI library.
@@ -223,7 +223,7 @@ Pliki nagłówkowe biblioteki Avahi UI.
 Summary:	Static Avahi UI library
 Summary(pl.UTF-8):	Statyczna biblioteka Avahi UI
 Group:		X11/Development/Libraries
-Requires:	%{name}-ui-devel = %{version}-%{release}
+Requires:	%{name}-ui-devel%{?_isa} = %{version}-%{release}
 
 %description ui-static
 Static Avahi UI library.
@@ -235,7 +235,7 @@ Statyczna biblioteka Avahi UI.
 Summary:	Header files for Avahi UI library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki Avahi UI
 Group:		X11/Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description ui-devel-common
 Header files for Avahi UI library.
@@ -247,9 +247,9 @@ Pliki nagłówkowe biblioteki Avahi GTK+ UI.
 Summary:	Avahi UI library - GTK+ 3.x version
 Summary(pl.UTF-8):	Biblioteka Avahi UI - wersja dla GTK+ 3.x
 Group:		X11/Libraries
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	glib2 >= 1:2.28.0
-Requires:	gtk+3 >= 3.0.0
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	glib2%{?_isa} >= 1:2.28.0
+Requires:	gtk+3%{?_isa} >= 3.0.0
 
 %description ui-gtk3
 Common GTK+ 3.x UI support library for Avahi.
@@ -261,11 +261,11 @@ Biblioteka wspólnego interfejsu użytkownika GTK+ 3.x dla Avahi.
 Summary:	Header files for Avahi UI library - GTK+ 3.x version
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki Avahi UI - wersja dla GTK+ 3.x
 Group:		X11/Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
-Requires:	%{name}-ui-devel-common = %{version}-%{release}
-Requires:	%{name}-ui-gtk3 = %{version}-%{release}
-Requires:	glib2-devel >= 1:2.28.0
-Requires:	gtk+3-devel >= 3.0.0
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
+Requires:	%{name}-ui-devel-common%{?_isa} = %{version}-%{release}
+Requires:	%{name}-ui-gtk3%{?_isa} = %{version}-%{release}
+Requires:	glib2-devel%{?_isa} >= 1:2.28.0
+Requires:	gtk+3-devel%{?_isa} >= 3.0.0
 
 %description ui-gtk3-devel
 Header files for Avahi GTK+ 3.x UI library.
@@ -277,7 +277,7 @@ Pliki nagłówkowe biblioteki Avahi GTK+ 3.x UI.
 Summary:	Static Avahi UI library - GTK+ 3.x version
 Summary(pl.UTF-8):	Statyczna biblioteka Avahi UI - wersja GTK+ 3.x
 Group:		X11/Development/Libraries
-Requires:	%{name}-ui-gtk3-devel = %{version}-%{release}
+Requires:	%{name}-ui-gtk3-devel%{?_isa} = %{version}-%{release}
 
 %description ui-gtk3-static
 Static Avahi GTK+ 3.x UI library.
@@ -289,7 +289,7 @@ Statyczna biblioteka Avahi GTK+ 3.x UI.
 Summary:	Avahi Bonjour compat library
 Summary(pl.UTF-8):	Biblioteka Avahi zgodna z Bonjour
 Group:		Libraries
-Requires:	%{name}-libs = %{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 Provides:	mdns-bonjour
 Obsoletes:	mDNSResponder-libs
 
@@ -303,8 +303,8 @@ Biblioteka Avahi zgodna z Bonjour.
 Summary:	Header files for Avahi Bonjour compat library
 Summary(pl.UTF-8):	Pliki nagłówkowe wiązań Avahi dla biblioteki zgodnej z Bonjour
 Group:		Development/Libraries
-Requires:	%{name}-compat-libdns_sd = %{version}-%{release}
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-compat-libdns_sd%{?_isa} = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 Provides:	mdns-bonjour-devel
 Obsoletes:	mDNSResponder-devel
 
@@ -318,7 +318,7 @@ Pliki nagłówkowe wiązań Avahi dla biblioteki zgodnej z Bonjour.
 Summary:	Static Avahi Bonjour compat library
 Summary(pl.UTF-8):	Statyczna biblioteka Avahi zgodna z Bonjour
 Group:		Development/Libraries
-Requires:	%{name}-compat-libdns_sd-devel = %{version}-%{release}
+Requires:	%{name}-compat-libdns_sd-devel%{?_isa} = %{version}-%{release}
 Provides:	mdns-bonjour-static
 
 %description compat-libdns_sd-static
@@ -344,8 +344,8 @@ Biblioteka Avahi zgodna z Howl.
 Summary:	Header files for Avahi Howl compat library
 Summary(pl.UTF-8):	Pliki nagłówkowe wiązań Avahi dla biblioteki zgodnej z Howl
 Group:		Development/Libraries
-Requires:	%{name}-compat-howl = %{version}-%{release}
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-compat-howl%{?_isa} = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 Provides:	mdns-howl-devel
 Obsoletes:	howl-devel
 
@@ -359,7 +359,7 @@ Pliki nagłówkowe wiązań Avahi dla biblioteki zgodnej z Howl.
 Summary:	Static Avahi Howl compat library
 Summary(pl.UTF-8):	Statyczna biblioteka Avahi zgodna z Howl
 Group:		Development/Libraries
-Requires:	%{name}-compat-howl-devel = %{version}-%{release}
+Requires:	%{name}-compat-howl-devel%{?_isa} = %{version}-%{release}
 Provides:	mdns-howl-static
 Obsoletes:	howl-static
 
@@ -373,8 +373,8 @@ Statyczna biblioteka Avahi zgodna z Howl.
 Summary:	Avahi GLib library bindings
 Summary(pl.UTF-8):	Wiązania Avahi dla bibioteki GLib
 Group:		Libraries
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	glib2 >= 1:2.12.2
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	glib2%{?_isa} >= 1:2.12.2
 
 %description glib
 Avahi GLib library bindings.
@@ -386,9 +386,9 @@ Wiązania Avahi dla bibioteki GLib.
 Summary:	Header files for Avahi GLib library bindings
 Summary(pl.UTF-8):	Pliki nagłówkowe wiązań Avahi dla biblioteki GLib
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
-Requires:	%{name}-glib = %{version}-%{release}
-Requires:	glib2-devel >= 1:2.12.2
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
+Requires:	%{name}-glib%{?_isa} = %{version}-%{release}
+Requires:	glib2-devel%{?_isa} >= 1:2.12.2
 
 %description glib-devel
 This is the package containing the header files for Avahi-glib
@@ -401,7 +401,7 @@ Ten pakiet zawiera pliki nagłówkowe biblioteki Avahi-glib.
 Summary:	Static Avahi GLib library
 Summary(pl.UTF-8):	Statyczna biblioteka Avahi GLib
 Group:		Development/Libraries
-Requires:	%{name}-glib-devel = %{version}-%{release}
+Requires:	%{name}-glib-devel%{?_isa} = %{version}-%{release}
 
 %description glib-static
 Static Avahi GLib library.
@@ -413,7 +413,7 @@ Statyczna biblioteka Avahi GLib.
 Summary:	Avahi GObject interface
 Summary(pl.UTF-8):	Interfejs GObject do Avahi
 Group:		Libraries
-Requires:	%{name}-glib = %{version}-%{release}
+Requires:	%{name}-glib%{?_isa} = %{version}-%{release}
 
 %description gobject
 Avahi GObject interface.
@@ -425,8 +425,8 @@ Interfejs GObject do Avahi.
 Summary:	Header files for Avahi GObject interface
 Summary(pl.UTF-8):	Pliki nagłówkowe interfejsu GObject do Avahi
 Group:		Development/Libraries
-Requires:	%{name}-glib-devel = %{version}-%{release}
-Requires:	%{name}-gobject = %{version}-%{release}
+Requires:	%{name}-glib-devel%{?_isa} = %{version}-%{release}
+Requires:	%{name}-gobject%{?_isa} = %{version}-%{release}
 
 %description gobject-devel
 This is the package containing the header files for Avahi GObject
@@ -439,7 +439,7 @@ Ten pakiet zawiera pliki nagłówkowe interfejsu GObject do Avahi.
 Summary:	Static Avahi GObject library
 Summary(pl.UTF-8):	Statyczna biblioteka Avahi GObject
 Group:		Development/Libraries
-Requires:	%{name}-gobject-devel = %{version}-%{release}
+Requires:	%{name}-gobject-devel%{?_isa} = %{version}-%{release}
 
 %description gobject-static
 Static Avahi GObject library.
@@ -451,8 +451,8 @@ Statyczna biblioteka Avahi GObject.
 Summary:	Avahi libevent support library
 Summary(pl.UTF-8):	Wiązania Avahi obsługująca libevent
 Group:		Libraries
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	libevent >= 2.0.21
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	libevent%{?_isa} >= 2.0.21
 
 %description libevent
 Avahi libevent support library.
@@ -464,9 +464,9 @@ Biblioteka Avahi obsługująca libevent.
 Summary:	Header files for Avahi libevent support library
 Summary(pl.UTF-8):	Pliki nagłówkowe Avahi dla biblioteki obsługującej libevent
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
-Requires:	%{name}-libevent = %{version}-%{release}
-Requires:	libevent-devel >= 2.0.21
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
+Requires:	%{name}-libevent%{?_isa} = %{version}-%{release}
+Requires:	libevent-devel%{?_isa} >= 2.0.21
 
 %description libevent-devel
 This is the package containing the header files for Avahi libevent
@@ -479,7 +479,7 @@ Ten pakiet zawiera pliki nagłówkowe biblioteki Avahi libevent.
 Summary:	Static Avahi libevent library
 Summary(pl.UTF-8):	Statyczna biblioteka Avahi libevent
 Group:		Development/Libraries
-Requires:	%{name}-libevent-devel = %{version}-%{release}
+Requires:	%{name}-libevent-devel%{?_isa} = %{version}-%{release}
 
 %description libevent-static
 Static Avahi libevent library.
@@ -491,7 +491,7 @@ Statyczna biblioteka Avahi libevent.
 Summary:	Avahi Qt 3 library bindings
 Summary(pl.UTF-8):	Wiązania Avahi dla biblioteki Qt 3
 Group:		Libraries
-Requires:	%{name}-libs = %{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 Provides:	avahi-qt = %{version}-%{release}
 Obsoletes:	avahi-qt < 0.8
 
@@ -505,9 +505,9 @@ Wiązania Avahi dla biblioteki Qt 3.
 Summary:	Header files for Avahi Qt 3 library bindings
 Summary(pl.UTF-8):	Pliki nagłówkowe wiązań Avahi dla biblioteki Qt 3
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
-Requires:	%{name}-qt3 = %{version}-%{release}
-Requires:	qt-devel >= 1:3.0
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
+Requires:	%{name}-qt3%{?_isa} = %{version}-%{release}
+Requires:	qt-devel%{?_isa} >= 1:3.0
 Provides:	avahi-qt-devel = %{version}-%{release}
 Obsoletes:	avahi-qt-devel < 0.8
 
@@ -521,7 +521,7 @@ Pliki nagłówkowe wiązań Avahi dla biblioteki Qt 3.
 Summary:	Static Avahi Qt 3 library
 Summary(pl.UTF-8):	Statyczna biblioteka Avahi Qt 3
 Group:		Development/Libraries
-Requires:	%{name}-qt3-devel = %{version}-%{release}
+Requires:	%{name}-qt3-devel%{?_isa} = %{version}-%{release}
 Provides:	avahi-qt-static = %{version}-%{release}
 Obsoletes:	avahi-qt-static < 0.8
 
@@ -535,7 +535,7 @@ Statyczna biblioteka Avahi Qt 3.
 Summary:	Avahi Qt 4 library bindings
 Summary(pl.UTF-8):	Wiązania Avahi dla biblioteki Qt 4
 Group:		Libraries
-Requires:	%{name}-libs = %{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 Provides:	avahi-Qt = %{version}-%{release}
 Obsoletes:	avahi-Qt < 0.8
 
@@ -549,9 +549,9 @@ Wiązania Avahi dla biblioteki Qt 4.
 Summary:	Header files for Avahi Qt 4 library bindings
 Summary(pl.UTF-8):	Pliki nagłówkowe wiązań Avahi dla biblioteki Qt 4
 Group:		Development/Libraries
-Requires:	%{name}-qt4 = %{version}-%{release}
-Requires:	%{name}-devel = %{version}-%{release}
-Requires:	QtCore-devel >= 4.0.0
+Requires:	%{name}-qt4%{?_isa} = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
+Requires:	QtCore-devel%{?_isa} >= 4.0.0
 Provides:	avahi-Qt-devel = %{version}-%{release}
 Obsoletes:	avahi-Qt-devel < 0.8
 
@@ -565,7 +565,7 @@ Pliki nagłówkowe wiązań Avahi dla biblioteki Qt 4.
 Summary:	Static Avahi Qt 4 library
 Summary(pl.UTF-8):	Statyczna biblioteka Avahi Qt 4
 Group:		Development/Libraries
-Requires:	%{name}-qt4-devel = %{version}-%{release}
+Requires:	%{name}-qt4-devel%{?_isa} = %{version}-%{release}
 Provides:	avahi-Qt-static = %{version}-%{release}
 Obsoletes:	avahi-Qt-static < 0.8
 
@@ -579,7 +579,7 @@ Statyczna biblioteka Avahi Qt 4.
 Summary:	Avahi Qt 5 library bindings
 Summary(pl.UTF-8):	Wiązania Avahi dla biblioteki Qt 5
 Group:		Libraries
-Requires:	%{name}-libs = %{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 
 %description qt5
 Avahi Qt 5 library bindings.
@@ -591,9 +591,9 @@ Wiązania Avahi dla biblioteki Qt 5.
 Summary:	Header files for Avahi Qt 5 library bindings
 Summary(pl.UTF-8):	Pliki nagłówkowe wiązań Avahi dla biblioteki Qt 5
 Group:		Development/Libraries
-Requires:	%{name}-qt5 = %{version}-%{release}
-Requires:	%{name}-devel = %{version}-%{release}
-Requires:	Qt5Core-devel >= 5.0.0
+Requires:	%{name}-qt5%{?_isa} = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
+Requires:	Qt5Core-devel%{?_isa} >= 5.0.0
 
 %description qt5-devel
 Header files for Avahi Qt 5 library bindings.
@@ -605,7 +605,7 @@ Pliki nagłówkowe wiązań Avahi dla biblioteki Qt 5.
 Summary:	Static Avahi Qt 5 library
 Summary(pl.UTF-8):	Statyczna biblioteka Avahi Qt 5
 Group:		Development/Libraries
-Requires:	%{name}-qt5-devel = %{version}-%{release}
+Requires:	%{name}-qt5-devel%{?_isa} = %{version}-%{release}
 
 %description qt5-static
 Static Avahi Qt 5 library.
@@ -617,8 +617,8 @@ Statyczna biblioteka Avahi Qt 5.
 Summary:	Avahi Python bindings
 Summary(pl.UTF-8):	Wiązania Avahi dla Pythona
 Group:		Development/Languages/Python
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	python3-dbus >= 0.71
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	python3-dbus%{?_isa} >= 0.71
 
 %description -n python3-avahi
 Avahi Python bindings.
@@ -630,7 +630,7 @@ Wiązania Avahi dla Pythona.
 Summary:	Avahi MONO bindings
 Summary(pl.UTF-8):	Wiązania Avahi dla MONO
 Group:		Libraries
-Requires:	%{name}-libs = %{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 
 %description -n dotnet-avahi
 Avahi MONO bindings.
@@ -642,7 +642,7 @@ Wiązania Avahi dla MONO.
 Summary:	Development files for MONO Avahi bindings
 Summary(pl.UTF-8):	Pliki rozwojowe wiązań Avahi dla MONO
 Group:		Development/Libraries
-Requires:	dotnet-avahi = %{version}-%{release}
+Requires:	dotnet-avahi%{?_isa} = %{version}-%{release}
 Requires:	monodoc >= 2.6
 
 %description -n dotnet-avahi-devel
@@ -655,8 +655,8 @@ Pliki rozwojowe wiązań Avahi dla MONO.
 Summary:	Avahi UI MONO bindings
 Summary(pl.UTF-8):	Wiązania Avahi UI dla MONO
 Group:		X11/Libraries
-Requires:	%{name}-ui = %{version}-%{release}
-Requires:	dotnet-avahi = %{version}-%{release}
+Requires:	%{name}-ui%{?_isa} = %{version}-%{release}
+Requires:	dotnet-avahi%{?_isa} = %{version}-%{release}
 
 %description -n dotnet-avahi-ui
 Avahi UI MONO bindings.
@@ -668,7 +668,7 @@ Wiązania Avahi UI dla MONO.
 Summary:	Development files for MONO Avahi UI bindings
 Summary(pl.UTF-8):	Pliki rozwojowe wiązań Avahi UI dla MONO
 Group:		X11/Development/Libraries
-Requires:	dotnet-avahi-ui = %{version}-%{release}
+Requires:	dotnet-avahi-ui%{?_isa} = %{version}-%{release}
 Requires:	monodoc >= 2.6
 
 %description -n dotnet-avahi-ui-devel
@@ -696,9 +696,9 @@ je jako odnośniki HTML na http://localhost:8080/.
 Summary:	Avahi Zeroconf browser
 Summary(pl.UTF-8):	Przeglądarka Zeroconf Avahi
 Group:		X11/Applications/Networking
-Requires:	gtk+3 >= 3.0
-Requires:	python3-avahi = %{version}-%{release}
-Requires:	python3-pygobject3 >= 3.0
+Requires:	gtk+3%{?_isa} >= 3.0
+Requires:	python3-avahi%{?_isa} = %{version}-%{release}
+Requires:	python3-pygobject3%{?_isa} >= 3.0
 
 %description discover
 A tool for enumerating all available services on the local LAN
@@ -712,11 +712,11 @@ Narzędzie wymieniające wszystkie dostępne usługi w sieci lokalnej LAN
 Summary:	Avahi Zeroconf browser
 Summary(pl.UTF-8):	Przeglądarka Zeroconf Avahi
 Group:		X11/Applications/Networking
-Requires:	%{name}-glib = %{version}-%{release}
+Requires:	%{name}-glib%{?_isa} = %{version}-%{release}
 %if %{with gtk3}
-Requires:	gtk+3 >= 3.0.0
+Requires:	gtk+3%{?_isa} >= 3.0.0
 %else
-Requires:	gtk+2 >= 2:2.14.0
+Requires:	gtk+2%{?_isa} >= 2:2.14.0
 %endif
 
 %description discover-standalone
@@ -731,9 +731,9 @@ Summary:	Avahi SSH/VNC servers browser
 Summary(pl.UTF-8):	Przeglądarka serwerów SSH/VNC oparta na Avahi
 Group:		X11/Applications/Networking
 %if %{with gtk3}
-Requires:	%{name}-ui-gtk3 = %{version}-%{release}
+Requires:	%{name}-ui-gtk3%{?_isa} = %{version}-%{release}
 %else
-Requires:	%{name}-ui = %{version}-%{release}
+Requires:	%{name}-ui%{?_isa} = %{version}-%{release}
 %endif
 
 %description bshell
@@ -812,10 +812,10 @@ install -d $RPM_BUILD_ROOT{%{_pixmapsdir},/etc/rc.d/init.d}
 install -p %{SOURCE1} %{SOURCE2} $RPM_BUILD_ROOT/etc/rc.d/init.d
 cp -p %{SOURCE3} $RPM_BUILD_ROOT%{_pixmapsdir}
 
-ln -sf %{_includedir}/avahi-compat-libdns_sd/dns_sd.h \
+ln -sf avahi-compat-libdns_sd/dns_sd.h \
 	$RPM_BUILD_ROOT%{_includedir}/dns_sd.h
 
-ln -sf %{_pkgconfigdir}/avahi-compat-howl.pc \
+ln -sf avahi-compat-howl.pc \
 	$RPM_BUILD_ROOT%{_pkgconfigdir}/howl.pc
 
 %{__rm} $RPM_BUILD_ROOT%{_mandir}/man1/avahi-{browse-domains,publish-address,publish-service,resolve-address,resolve-host-name}.1
@@ -960,12 +960,12 @@ fi
 
 %files libs -f %{name}.lang
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libavahi-client.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libavahi-client.so.3
-%attr(755,root,root) %{_libdir}/libavahi-common.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libavahi-common.so.3
-%attr(755,root,root) %{_libdir}/libavahi-core.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libavahi-core.so.7
+%{_libdir}/libavahi-client.so.*.*.*
+%ghost %{_libdir}/libavahi-client.so.3
+%{_libdir}/libavahi-common.so.*.*.*
+%ghost %{_libdir}/libavahi-common.so.3
+%{_libdir}/libavahi-core.so.*.*.*
+%ghost %{_libdir}/libavahi-core.so.7
 # common for -discover*
 %dir %{_datadir}/%{name}
 %dir %{_datadir}/%{name}/interfaces
@@ -973,9 +973,9 @@ fi
 %files devel
 %defattr(644,root,root,755)
 %doc docs/API-CHANGES-0.6 docs/DBUS-API docs/HACKING docs/MALLOC
-%attr(755,root,root) %{_libdir}/libavahi-client.so
-%attr(755,root,root) %{_libdir}/libavahi-common.so
-%attr(755,root,root) %{_libdir}/libavahi-core.so
+%{_libdir}/libavahi-client.so
+%{_libdir}/libavahi-common.so
+%{_libdir}/libavahi-core.so
 %{_includedir}/avahi-client
 %{_includedir}/avahi-common
 %{_includedir}/avahi-core
@@ -991,12 +991,12 @@ fi
 %if %{with gtk2}
 %files ui
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libavahi-ui.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libavahi-ui.so.0
+%{_libdir}/libavahi-ui.so.*.*.*
+%ghost %{_libdir}/libavahi-ui.so.0
 
 %files ui-devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libavahi-ui.so
+%{_libdir}/libavahi-ui.so
 %{_pkgconfigdir}/avahi-ui.pc
 
 %files ui-static
@@ -1013,12 +1013,12 @@ fi
 %if %{with gtk3}
 %files ui-gtk3
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libavahi-ui-gtk3.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libavahi-ui-gtk3.so.0
+%{_libdir}/libavahi-ui-gtk3.so.*.*.*
+%ghost %{_libdir}/libavahi-ui-gtk3.so.0
 
 %files ui-gtk3-devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libavahi-ui-gtk3.so
+%{_libdir}/libavahi-ui-gtk3.so
 %{_pkgconfigdir}/avahi-ui-gtk3.pc
 
 %files ui-gtk3-static
@@ -1028,12 +1028,12 @@ fi
 
 %files compat-libdns_sd
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libdns_sd.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libdns_sd.so.1
+%{_libdir}/libdns_sd.so.*.*.*
+%ghost %{_libdir}/libdns_sd.so.1
 
 %files compat-libdns_sd-devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libdns_sd.so
+%{_libdir}/libdns_sd.so
 %{_includedir}/avahi-compat-libdns_sd
 %{_includedir}/dns_sd.h
 %{_pkgconfigdir}/avahi-compat-libdns_sd.pc
@@ -1044,12 +1044,12 @@ fi
 
 %files compat-howl
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libhowl.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libhowl.so.0
+%{_libdir}/libhowl.so.*.*.*
+%ghost %{_libdir}/libhowl.so.0
 
 %files compat-howl-devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libhowl.so
+%{_libdir}/libhowl.so
 %{_includedir}/avahi-compat-howl
 %{_pkgconfigdir}/avahi-compat-howl.pc
 %{_pkgconfigdir}/howl.pc
@@ -1057,6 +1057,108 @@ fi
 %files compat-howl-static
 %defattr(644,root,root,755)
 %{_libdir}/libhowl.a
+
+%files glib
+%defattr(644,root,root,755)
+%{_libdir}/libavahi-glib.so.*.*.*
+%ghost %{_libdir}/libavahi-glib.so.1
+
+%files glib-devel
+%defattr(644,root,root,755)
+%{_libdir}/libavahi-glib.so
+%{_includedir}/avahi-glib
+%{_pkgconfigdir}/avahi-glib.pc
+
+%files glib-static
+%defattr(644,root,root,755)
+%{_libdir}/libavahi-glib.a
+
+%files gobject
+%defattr(644,root,root,755)
+%{_libdir}/libavahi-gobject.so.*.*.*
+%ghost %{_libdir}/libavahi-gobject.so.0
+%{_libdir}/girepository-1.0/Avahi-0.6.typelib
+%{_libdir}/girepository-1.0/AvahiCore-0.6.typelib
+
+%files gobject-devel
+%defattr(644,root,root,755)
+%{_libdir}/libavahi-gobject.so
+%{_includedir}/avahi-gobject
+%{_pkgconfigdir}/avahi-gobject.pc
+%{_datadir}/gir-1.0/Avahi-0.6.gir
+%{_datadir}/gir-1.0/AvahiCore-0.6.gir
+
+%files gobject-static
+%defattr(644,root,root,755)
+%{_libdir}/libavahi-gobject.a
+
+%if %{with libevent}
+%files libevent
+%defattr(644,root,root,755)
+%{_libdir}/libavahi-libevent.so.*.*.*
+%ghost %{_libdir}/libavahi-libevent.so.1
+
+%files libevent-devel
+%defattr(644,root,root,755)
+%{_libdir}/libavahi-libevent.so
+%{_includedir}/avahi-libevent
+%{_pkgconfigdir}/avahi-libevent.pc
+
+%files libevent-static
+%defattr(644,root,root,755)
+%{_libdir}/libavahi-libevent.a
+%endif
+
+%if %{with qt3}
+%files qt3
+%defattr(644,root,root,755)
+%{_libdir}/libavahi-qt3.so.*.*.*
+%ghost %{_libdir}/libavahi-qt3.so.1
+
+%files qt3-devel
+%defattr(644,root,root,755)
+%{_libdir}/libavahi-qt3.so
+%{_includedir}/avahi-qt3
+%{_pkgconfigdir}/avahi-qt3.pc
+
+%files qt3-static
+%defattr(644,root,root,755)
+%{_libdir}/libavahi-qt3.a
+%endif
+
+%if %{with qt4}
+%files qt4
+%defattr(644,root,root,755)
+%{_libdir}/libavahi-qt4.so.*.*.*
+%ghost %{_libdir}/libavahi-qt4.so.1
+
+%files qt4-devel
+%defattr(644,root,root,755)
+%{_libdir}/libavahi-qt4.so
+%{_includedir}/avahi-qt4
+%{_pkgconfigdir}/avahi-qt4.pc
+
+%files qt4-static
+%defattr(644,root,root,755)
+%{_libdir}/libavahi-qt4.a
+%endif
+
+%if %{with qt5}
+%files qt5
+%defattr(644,root,root,755)
+%{_libdir}/libavahi-qt5.so.*.*.*
+%ghost %{_libdir}/libavahi-qt5.so.1
+
+%files qt5-devel
+%defattr(644,root,root,755)
+%{_libdir}/libavahi-qt5.so
+%{_includedir}/avahi-qt5
+%{_pkgconfigdir}/avahi-qt5.pc
+
+%files qt5-static
+%defattr(644,root,root,755)
+%{_libdir}/libavahi-qt5.a
+%endif
 
 %files -n python3-avahi
 %defattr(644,root,root,755)
@@ -1082,108 +1184,6 @@ fi
 %{_prefix}/lib/mono/avahi-ui-sharp
 %{_prefix}/lib/monodoc/sources/avahi-ui-sharp-docs.*
 %{_pkgconfigdir}/avahi-ui-sharp.pc
-%endif
-
-%files glib
-%defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libavahi-glib.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libavahi-glib.so.1
-
-%files glib-devel
-%defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libavahi-glib.so
-%{_includedir}/avahi-glib
-%{_pkgconfigdir}/avahi-glib.pc
-
-%files glib-static
-%defattr(644,root,root,755)
-%{_libdir}/libavahi-glib.a
-
-%files gobject
-%defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libavahi-gobject.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libavahi-gobject.so.0
-%{_libdir}/girepository-1.0/Avahi-0.6.typelib
-%{_libdir}/girepository-1.0/AvahiCore-0.6.typelib
-
-%files gobject-devel
-%defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libavahi-gobject.so
-%{_includedir}/avahi-gobject
-%{_pkgconfigdir}/avahi-gobject.pc
-%{_datadir}/gir-1.0/Avahi-0.6.gir
-%{_datadir}/gir-1.0/AvahiCore-0.6.gir
-
-%files gobject-static
-%defattr(644,root,root,755)
-%{_libdir}/libavahi-gobject.a
-
-%if %{with libevent}
-%files libevent
-%defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libavahi-libevent.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libavahi-libevent.so.1
-
-%files libevent-devel
-%defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libavahi-libevent.so
-%{_includedir}/avahi-libevent
-%{_pkgconfigdir}/avahi-libevent.pc
-
-%files libevent-static
-%defattr(644,root,root,755)
-%{_libdir}/libavahi-libevent.a
-%endif
-
-%if %{with qt3}
-%files qt3
-%defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libavahi-qt3.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libavahi-qt3.so.1
-
-%files qt3-devel
-%defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libavahi-qt3.so
-%{_includedir}/avahi-qt3
-%{_pkgconfigdir}/avahi-qt3.pc
-
-%files qt3-static
-%defattr(644,root,root,755)
-%{_libdir}/libavahi-qt3.a
-%endif
-
-%if %{with qt4}
-%files qt4
-%defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libavahi-qt4.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libavahi-qt4.so.1
-
-%files qt4-devel
-%defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libavahi-qt4.so
-%{_includedir}/avahi-qt4
-%{_pkgconfigdir}/avahi-qt4.pc
-
-%files qt4-static
-%defattr(644,root,root,755)
-%{_libdir}/libavahi-qt4.a
-%endif
-
-%if %{with qt5}
-%files qt5
-%defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libavahi-qt5.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libavahi-qt5.so.1
-
-%files qt5-devel
-%defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libavahi-qt5.so
-%{_includedir}/avahi-qt5
-%{_pkgconfigdir}/avahi-qt5.pc
-
-%files qt5-static
-%defattr(644,root,root,755)
-%{_libdir}/libavahi-qt5.a
 %endif
 
 %files bookmarks
